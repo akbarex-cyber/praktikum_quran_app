@@ -1,6 +1,6 @@
 name: quran_ku
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
@@ -9,19 +9,21 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  
+
   #state management
   provider: ^6.1.2
 
-  #Http Client for API calls  
+  #Http Client for API calls
   http: ^1.2.2
 
   #Cache Management
-  cache_network_image: ^3.4.1
+  cached_network_image: ^3.4.1
+
+  audioplayers: ^6.0.0
+  audioplayers_web: 5.2.0
 
   #HTML Rendering
   flutter_html: ^3.0.0-beta.2
-
 
 dev_dependencies:
   flutter_test:

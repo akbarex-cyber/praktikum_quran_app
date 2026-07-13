@@ -1,5 +1,5 @@
-//property
 class Surah {
+  // property
   final int nomor;
   final String nama;
   final String namaLatin;
@@ -9,8 +9,8 @@ class Surah {
   final String deskripsi;
   final Map<String, String> audioFull;
 
+  // initialize
   Surah({
-    //inisialisasi property dengan constructor
     required this.nomor,
     required this.nama,
     required this.namaLatin,
@@ -20,32 +20,34 @@ class Surah {
     required this.deskripsi,
     required this.audioFull,
   });
-  
-  //method
+
   factory Surah.fromJson(Map<String, dynamic> json) {
     return Surah(
-        nomor: json['nomor'] as int? ?? 0,
-        nama: json['nama'] as String? ?? '',
-        namaLatin: json['namaLatin'] as String? ?? '',
-        jumlahAyat: json['jumlahAyat'] as int? ?? 0,
-        tempatTurun: json['tempatTurun'] as String? ?? '',
-        arti: json['arti'] as String? ?? '',
-        deskripsi: json['deskripsi'] as String? ?? '',
-        audioFull: Map<String, String>.from(json['audioFull'] as Map? ??
-        {}),          
+      nomor: json['nomor'] as int? ?? 0,
+      nama: json['nama'] as String? ?? '',
+      namaLatin: json['namaLatin'] as String? ?? '',
+      jumlahAyat: json['jumlahAyat'] as int? ?? 0,
+      tempatTurun: json['tempatTurun'] as String? ?? '',
+      arti: json['arti'] as String? ?? '',
+      deskripsi: json['deskripsi'] as String? ?? '',
+      audioFull:
+          (json['audioFull'] as Map<String, dynamic>?)
+              ?.map((key, value) => MapEntry(key, value.toString()))
+              ?.cast<String, String>() ??
+          {},
     );
   }
-  Map<String, dynamic> toJson() {
-      return {
-        'nomor': nomor,
-        'nama': nama,
-        'namaLatin': namaLatin,
-        'jumlahAyat': jumlahAyat,
-        'tempatTurun': tempatTurun,
-        'arti': arti,
-        'deskripsi': deskripsi,
-        'audioFull': audioFull,
-      };
-    }
-  }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'nomor': nomor,
+      'nama': nama,
+      'namaLatin': namaLatin,
+      'jumlahAyat': jumlahAyat,
+      'tempatTurun': tempatTurun,
+      'arti': arti,
+      'deskripsi': deskripsi,
+      'audioFull': audioFull,
+    };
+  }
+}
